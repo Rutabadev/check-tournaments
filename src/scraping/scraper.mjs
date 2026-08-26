@@ -11,6 +11,11 @@ import { sendAdminNotification } from "../email/admin.mjs";
 export async function scrapeTournaments(browser, subdomain) {
   const page = await browser.newPage();
 
+  // Headless Chromium ignores --lang. --accept-lang controls the browser
+  // language and request headers; this CDP override controls Intl's locale.
+  const client = await page.createCDPSession();
+  await client.send("Emulation.setLocaleOverride", { locale: "fr-FR" });
+
   try {
     const baseUrl = await login(page, subdomain);
 

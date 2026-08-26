@@ -9,7 +9,11 @@ export async function launchBrowser() {
     const puppeteer = (await import("puppeteer")).default;
     return puppeteer.launch({
       headless: false,
-      args: ["--no-sandbox", "--disable-setuid-sandbox"],
+      args: [
+        "--no-sandbox",
+        "--disable-setuid-sandbox",
+        "--accept-lang=fr-FR,fr",
+      ],
     });
   }
 
@@ -23,6 +27,7 @@ export async function launchBrowser() {
       "--disable-blink-features=AutomationControlled",
       "--disable-web-security",
       "--disable-features=VizDisplayCompositor",
+      "--accept-lang=fr-FR,fr",
     ],
     defaultViewport: chromium.defaultViewport,
     executablePath: await chromium.executablePath(),
