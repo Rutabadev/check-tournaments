@@ -120,6 +120,14 @@ describe("parseTournament", () => {
       expect(result.category).toBe("mixte");
     });
 
+    it("detects mixte when MXT is glued to the level (P100MXT)", () => {
+      const result = parseTournament(
+        el("TOURNOIS DE JANVIER P 100MXT BENJAMIN sam. 16 Janv. 12h00-16h30"),
+        "test",
+      );
+      expect(result.category).toBe("mixte");
+    });
+
     it("detects mixte category from MXT abbreviation", () => {
       const result = parseTournament(
         el("TOURNOIS AOÛT P 100 MXT FLORIAN CANO ven. 28 Août 18h00-23h30"),
